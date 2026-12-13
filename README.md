@@ -45,3 +45,7 @@ The production URL, https://v2launch.vercel.app/, is set in `index.html`, `robot
 ## Store links
 
 The App Store and Google Play URLs are not public yet. Add them to `STORE_LINKS` at the top of `js/main.js`; until then the badges point to the download section.
+
+## Cache
+
+After changing anything in `css/` or `js/`, run `python3 tools/stamp.py` before committing. It gives each stylesheet and script link a new `?v=` value, so phones load the new files at once instead of mixing a new page with an older cached stylesheet.
