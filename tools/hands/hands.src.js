@@ -1,5 +1,5 @@
 /* Tulasi Healthcare: the logo's cupped hands, built in 3D with three.js.
-   Each [data-hands] element gets one canvas. main.js drives el.__h.rise from 0 to 1. */
+   Each [data-hands] element gets one canvas. main.js drives el.__h.rise from 0 to 1; with reduced motion the hands rest cupped and still. */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Shape, Vector2, ExtrudeGeometry,
   MeshPhysicalMaterial, MeshBasicMaterial, HemisphereLight, DirectionalLight, PointLight,
@@ -17,6 +17,7 @@ const mq = q => window.matchMedia(q).matches;
 const fine = mq('(hover: hover) and (pointer: fine)');
 const lowEnd = root.classList.contains('lite');
 const lite = lowEnd || !fine;
+const reduce = mq('(prefers-reduced-motion: reduce)');
 
 function handShape(mirror, step) {
   const pts = [];
@@ -59,7 +60,7 @@ function mount(el) {
   renderer.toneMappingExposure = 1.15;
   renderer.setClearColor(0x000000, 0);
   // Software GL (no GPU) can't afford a live scene: draw only when something changes, with no breath
-  let still = false, dprCap = lowEnd ? 1.25 : fine ? 1.75 : 2;
+  let still = reduce, dprCap = lowEnd ? 1.25 : fine ? 1.75 : 2;
   try {
     const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
     const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
@@ -103,7 +104,7 @@ function mount(el) {
 
   const st = el.__h || (el.__h = { rise: 1 });
   const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-  if (fine) {
+  if (fine && !reduce) {
     window.addEventListener('pointermove', e => {
       ptr.tx = e.clientX / window.innerWidth - .5;
       ptr.ty = e.clientY / window.innerHeight - .5;
@@ -180,4 +181,4 @@ function mount(el) {
   loop();
 }
 
-if (root.classList.contains('motion')) document.querySelectorAll('[data-hands]').forEach(mount);
+document.querySelectorAll('[data-hands]').forEach(mount);
