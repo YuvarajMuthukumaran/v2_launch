@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tulasi Healthcare app | Your mind, in good hands</title>
+  <meta name="description" content="The Tulasi Healthcare app brings psychiatrists and psychologists, gentle everyday tools for mood, sleep, journaling and breathing, and caregiver access you control into one calm app.">
+  <meta name="theme-color" content="#0d0833">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://tulasi-app-launch-v2.vercel.app/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tulasi Healthcare">
+  <meta property="og:title" content="Tulasi Healthcare | Your mind, in good hands">
+  <meta property="og:description" content="Consultations with psychiatrists and psychologists, everyday tools for mood, sleep and journaling, and caregiver access you control. One calm app.">
+  <meta property="og:url" content="https://tulasi-app-launch-v2.vercel.app/">
+  <meta property="og:image" content="https://tulasi-app-launch-v2.vercel.app/media/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Tulasi Healthcare app held in two cupped hands of light, under the words Your mind, in good hands">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tulasi Healthcare | Your mind, in good hands">
+  <meta name="twitter:description" content="Consultations, everyday wellbeing tools and caregiver access you control. One calm app.">
+  <meta name="twitter:image" content="https://tulasi-app-launch-v2.vercel.app/media/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="/media/brand/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="format-detection" content="telephone=no">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tulasi-app-launch-v2.vercel.app/#org","name":"Tulasi Healthcare","url":"https://www.tulasihealthcare.com/","logo":"https://tulasi-app-launch-v2.vercel.app/media/brand/icon-192.png"},{"@type":"MobileApplication","name":"Tulasi Healthcare","operatingSystem":"Android, iOS","applicationCategory":"HealthApplication","description":"Consultations with psychiatrists and psychologists, everyday tools for mood, sleep, journaling and breathing, assessments, a resource library and caregiver access you control.","publisher":{"@id":"https://tulasi-app-launch-v2.vercel.app/#org"},"image":"https://tulasi-app-launch-v2.vercel.app/media/og.jpg"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who can use the Tulasi Healthcare app?","acceptedAnswer":{"@type":"Answer","text":"The app supports people seeking care, existing patients and authorized caregivers. Minors can use it with supervision from a caregiver or nominated representative."}},{"@type":"Question","name":"What can my caregiver see?","acceptedAnswer":{"@type":"Answer","text":"Only what you allow. You choose from appointments and visits, prescriptions and medicine adherence, mood trends, sleep and weight trends, behaviour activation and health records, and you can stop access anytime."}},{"@type":"Question","name":"Is an assessment a diagnosis?","acceptedAnswer":{"@type":"Answer","text":"No. In the app's words, an assessment is a screening tool your care team uses alongside their clinical judgement. It doesn't diagnose anything on its own."}},{"@type":"Question","name":"How does SOS work?","acceptedAnswer":{"@type":"Answer","text":"You set up a caregiver first, then SOS can alert Tulasi and your chosen contacts with one tap. If you are in immediate danger, contact your local emergency services."}}]}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-italic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/figtree.woff2" crossorigin>
+  <link rel="preload" as="image" href="/media/rec/mood.webp" fetchpriority="high">
+  <script src="/js/boot.js"></script>
+  <link rel="stylesheet" href="/css/site.css">
+  <script defer src="/js/vendor/gsap.min.js"></script>
+  <script defer src="/js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/js/vendor/lenis.min.js"></script>
+  <script defer src="/js/main.js"></script>
+</head>
+<body data-nav="dark">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-hand" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7b62e8" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#8d78f0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f6d3a3" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="g-hand-fill" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#2a1a8a" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#5a43c9" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#c9bdfb" stop-opacity=".36"/>
+    </linearGradient>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 2.5h7l4.5 4.5v14.5H7z"/><path d="M14 2.5V7h4.5M9.8 12h5.6M9.8 15.5h5.6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M12.5 7.5l4 4"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Tulasi Healthcare, back to the top">
+      <span class="brand-tile"><img src="/media/brand/logo.webp" width="40" height="40" alt=""></span>
+      <span class="brand-name">Tulasi <em>Healthcare</em></span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#begin">Everyday care</a>
+      <a href="#learn">Learn</a>
+      <a href="#consult">Consultations</a>
+      <a href="#care">Caregivers</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="btn btn-sm nav-cta" href="#download"><span>Get the app</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+      <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ico i-shut" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Menu">
+    <a href="#begin"><small>01</small>Everyday care</a>
+    <a href="#learn"><small>02</small>Learn</a>
+    <a href="#consult"><small>03</small>Consultations</a>
+    <a href="#care"><small>04</small>Caregivers</a>
+    <a href="#privacy"><small>05</small>Privacy</a>
+    <a href="#download"><small>06</small>Get the app</a>
+  </nav>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- ACT I + II: one continuous film. Hero, then four everyday tools in a single sticky stage -->
+<section class="journey" id="top" aria-label="The Tulasi Healthcare app">
+  <div class="stage" data-stage>
+    <div class="bg" aria-hidden="true">
+      <div class="bg-night"></div>
+      <div class="bg-dawn"></div>
+      <div class="bg-mood"></div>
+      <div class="bg-paper"></div>
+      <div class="bg-sky"><i class="stars"></i></div>
+      <div class="bg-breath"></div>
+      <div class="grain"></div>
+    </div>
+
+    <!-- Ambient pieces that sit behind the phone -->
+    <div class="halo" aria-hidden="true">
+      <div class="halo-in">
+        <svg class="hands" viewBox="0 0 1000 620">
+          <g class="hand hand-l">
+            <path class="hand-fill" d="M500 612C318 612 166 520 116 330C96 252 104 168 146 104C146 214 184 344 286 432C352 489 424 520 500 528Z" fill="url(#g-hand-fill)"/>
+            <path class="hand-line" d="M500 612C318 612 166 520 116 330C96 252 104 168 146 104" stroke="url(#g-hand)" fill="none" pathLength="1"/>
+          </g>
+          <g class="hand hand-r">
+            <path class="hand-fill" d="M500 612C682 612 834 520 884 330C904 252 896 168 854 104C854 214 816 344 714 432C648 489 576 520 500 528Z" fill="url(#g-hand-fill)"/>
+            <path class="hand-line" d="M500 612C682 612 834 520 884 330C904 252 896 168 854 104" stroke="url(#g-hand)" fill="none" pathLength="1"/>
+          </g>
+        </svg>
+        <div class="glow"></div>
+        <div class="dial">
+          <div class="dial-arc"></div>
+          <div class="dial-needle"><i></i></div>
+          <span class="dial-l dl-low">Low</span><span class="dial-l dl-mid">Normal</span><span class="dial-l dl-high">Brighter</span>
+        </div>
+        <svg class="clock" viewBox="0 0 600 600">
+          <defs>
+            <linearGradient id="g-sleep" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8f7bf0"/><stop offset=".6" stop-color="#c3b5ff"/><stop offset="1" stop-color="#f2b544"/></linearGradient>
+            <radialGradient id="g-sun"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".5" stop-color="#f2b544"/><stop offset="1" stop-color="#f2b544" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle class="clock-track" cx="300" cy="300" r="270"/>
+          <g class="clock-ticks"></g>
+          <circle class="clock-arc" cx="300" cy="300" r="270" pathLength="1" transform="rotate(-90 300 300)"/>
+          <g class="clock-moon"><circle r="17" fill="#e9e4ff"/><circle r="15" cx="7" cy="-6" fill="#120b3f"/></g>
+          <g class="clock-sun"><circle r="34" fill="url(#g-sun)"/><circle r="11" fill="#ffd27a"/></g>
+          <text class="clock-l" x="300" y="-14">Bedtime</text>
+          <text class="clock-l" x="300" y="628">Wake</text>
+        </svg>
+        <div class="box">
+          <svg viewBox="0 0 500 500" class="box-svg"><rect class="box-track" x="10" y="10" width="480" height="480" rx="28"/><rect class="box-run" x="10" y="10" width="480" height="480" rx="28" pathLength="1"/></svg>
+          <i class="box-dot"></i>
+          <span class="box-l bl-t">Breathe in</span><span class="box-l bl-r">Hold</span><span class="box-l bl-b">Breathe out</span><span class="box-l bl-l">Hold</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- The one phone that travels through the film -->
+    <div class="rig" aria-hidden="true">
+      <div class="rig-fade">
+        <div class="rig-shadow"></div>
+        <div class="rig-persp">
+          <div class="rig-move">
+            <div class="rig-tilt">
+              <div class="dev dev-hero" data-dev>
+                <div class="dev-front"><div class="dev-screen">
+                  <video class="scr on" data-k="mood" muted loop playsinline preload="metadata" poster="/media/rec/mood.webp"><source src="/media/rec/mood.mp4" type="video/mp4"><source src="/media/rec/mood.webm" type="video/webm"></video>
+                  <video class="scr" data-k="journal" muted loop playsinline preload="none" poster="/media/rec/journal.webp"><source src="/media/rec/journal.mp4" type="video/mp4"><source src="/media/rec/journal.webm" type="video/webm"></video>
+                  <img class="scr" data-k="sleep" src="/media/screens/sleep.webp" alt="" width="480" height="1077" loading="lazy" decoding="async">
+                  <video class="scr" data-k="breath" muted loop playsinline preload="none" poster="/media/rec/breath.webp"><source src="/media/rec/breath.mp4" type="video/mp4"><source src="/media/rec/breath.webm" type="video/webm"></video>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copy layers -->
+    <div class="hero-copy" data-scene="hero">
+      <p class="eyebrow"><span class="dot"></span>The Tulasi Healthcare app</p>
+      <h1 class="display"><span class="ln"><span>Your mind,</span></span> <span class="ln"><span><em>in good hands.</em></span></span></h1>
+      <p class="lede">Psychiatrists and psychologists, gentle everyday tools and the people you trust, together in one calm app.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#download"><span>Get the app</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#begin"><span>See it in motion</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><i></i><span>Scroll</span></div>
+
+    <div class="chapters">
+      <article class="ch ch-mood" id="begin" data-scene="mood" data-theme="dark" aria-labelledby="ch1-t">
+        <div class="ch-copy">
+          <p class="eyebrow"><b>01</b> Check in</p>
+          <h2 id="ch1-t" class="h2"><span class="ln"><span>How are you</span></span> <span class="ln"><span><em>feeling today?</em></span></span></h2>
+          <p>Every day can start with one honest answer. Turn the mood dial from Low to Brighter, then save it, or choose Maybe Later.</p>
+        </div>
+        <figure class="ch-media"><img src="/media/rec/mood.webp" alt="The app’s home screen with the daily mood dial" width="432" height="970" loading="lazy" decoding="async"></figure>
+      </article>
+
+      <article class="ch ch-journal" data-scene="journal" data-theme="light" aria-labelledby="ch2-t">
+        <div class="ch-copy">
+          <p class="eyebrow"><b>02</b> Journal</p>
+          <h2 id="ch2-t" class="h2"><span class="ln"><span>Say it however</span></span> <span class="ln"><span><em>you want.</em></span></span></h2>
+          <p>Type it, speak it, or leave it wordless. Whatever’s on your mind, it doesn’t need to be tidy.</p>
+          <ul class="modes" aria-label="Ways to journal">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>Voice</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>Photo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Draw</li>
+          </ul>
+        </div>
+        <p class="typed" aria-hidden="true"><span data-type="I took a quiet walk today.">I took a quiet walk today.</span><i class="caret"></i></p>
+        <figure class="ch-media"><img src="/media/rec/journal.webp" alt="The journal screen: Say it however you want" width="432" height="970" loading="lazy" decoding="async"></figure>
+      </article>
+
+      <article class="ch ch-sleep" data-scene="sleep" data-theme="dark" aria-labelledby="ch3-t">
+        <div class="ch-copy">
+          <p class="eyebrow"><b>03</b> Sleep</p>
+          <h2 id="ch3-t" class="h2"><span class="ln"><span>When did</span></span> <span class="ln"><span><em>you sleep?</em></span></span></h2>
+          <p>Drag the moon and the sun around the clock to log when you fell asleep and when you woke. Your week takes shape, night by night.</p>
+        </div>
+        <figure class="ch-media"><img src="/media/screens/sleep.webp" alt="The sleep check-in with a moon and sun on a clock" width="480" height="1077" loading="lazy" decoding="async"></figure>
+      </article>
+
+      <article class="ch ch-breath" data-scene="breath" data-theme="dark" aria-labelledby="ch4-t">
+        <div class="ch-copy">
+          <p class="eyebrow"><b>04</b> Breathe</p>
+          <h2 id="ch4-t" class="h2"><span class="ln"><span>Slow it down,</span></span> <span class="ln"><span><em>four counts at a time.</em></span></span></h2>
+          <p>A guided box-breathing exercise for moments that feel too fast. Follow the square as you scroll: in, hold, out, hold.</p>
+        </div>
+        <figure class="ch-media"><img src="/media/rec/breath.webp" alt="The box breathing exercise: Breathe in" width="432" height="970" loading="lazy" decoding="async"></figure>
+      </article>
+    </div>
+
+    <ol class="rail" aria-hidden="true">
+      <li data-r="mood"><i></i>Check in</li>
+      <li data-r="journal"><i></i>Journal</li>
+      <li data-r="sleep"><i></i>Sleep</li>
+      <li data-r="breath"><i></i>Breathe</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ACT III: learn and assess. An editorial, type-led chapter -->
+<section class="learn" id="learn" data-theme="light" aria-labelledby="learn-t">
+  <div class="wrap learn-grid">
+    <div class="learn-head">
+      <p class="eyebrow" data-r><b>05</b> Resource Library</p>
+      <h2 id="learn-t" class="h2" data-split><span class="ln"><span>Something to read,</span></span> <span class="ln"><span><em>to hear, or to try.</em></span></span></h2>
+      <p class="learn-sub" data-r>Short articles, audio and step-by-step exercises, with a pick for today at the top. Filter by topic, from understanding mental health to coping.</p>
+    </div>
+    <ol class="lib" aria-label="Examples from the Resource Library">
+      <li data-r><span class="lib-k">Article</span><span class="lib-t">Sleep and Mental Health: Why Rest Matters</span><span class="lib-m">1 min read</span></li>
+      <li data-r><span class="lib-k">Article</span><span class="lib-t">Schizophrenia: What Is It?</span><span class="lib-m">1 min read</span></li>
+      <li data-r><span class="lib-k">Exercise</span><span class="lib-t">5-4-3-2-1 Grounding</span><span class="lib-m">5 steps</span></li>
+      <li data-r><span class="lib-k">Exercise</span><span class="lib-t">Body Scan</span><span class="lib-m">6 steps</span></li>
+      <li data-r><span class="lib-k">Exercise</span><span class="lib-t">Box Breathing</span><span class="lib-m">Guided</span></li>
+    </ol>
+    <div class="learn-dev" data-r>
+      <div class="dev dev-flat" data-dev data-tilt>
+        <div class="dev-front"><div class="dev-screen">
+          <video class="scr on" muted loop playsinline preload="none" poster="/media/rec/library.webp" aria-label="Silent recording of the Resource Library in the app" data-autoplay><source src="/media/rec/library.mp4" type="video/mp4"><source src="/media/rec/library.webm" type="video/webm"></video>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap assess" aria-labelledby="assess-t">
+    <div class="assess-dev" data-r>
+      <div class="dev dev-flat" data-dev data-tilt>
+        <div class="dev-front"><div class="dev-screen">
+          <video class="scr on" muted loop playsinline preload="none" poster="/media/rec/assess.webp" aria-label="Silent recording of the Everyday Wellbeing assessment in the app" data-autoplay><source src="/media/rec/assess.mp4" type="video/mp4"><source src="/media/rec/assess.webm" type="video/webm"></video>
+        </div></div>
+      </div>
+    </div>
+    <div class="assess-copy">
+      <p class="eyebrow" data-r><b>06</b> Assessments</p>
+      <h2 id="assess-t" class="sr">Assessments</h2>
+      <blockquote class="q" data-split><p><span class="ln"><span>“I have felt cheerful</span></span> <span class="ln"><span><em>and in good spirits.”</em></span></span></p></blockquote>
+      <p class="q-src" data-r>Question 1 of 5, Everyday Wellbeing (WHO)</p>
+      <ol class="scale" data-scale aria-label="Answer options in the app">
+        <li>All of the time</li><li>Most of the time</li><li>More than half of the time</li><li>Less than half of the time</li><li>Some of the time</li><li>At no time</li>
+      </ol>
+      <p class="assess-note" data-r>Take well-known questionnaires at your own pace, and change any answer before you submit. In the app’s own words, it’s “a screening tool your care team uses alongside their clinical judgement — it doesn’t diagnose anything on its own.”</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACT IV: consultations. The real Find a doctor screen, taken apart in 3D -->
+<section class="consult" id="consult" data-theme="dark" aria-labelledby="consult-t">
+  <div class="consult-stage" data-consult>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="consult-copy">
+      <p class="eyebrow"><b>07</b> Consultations</p>
+      <h2 id="consult-t" class="h2"><span class="ln"><span>When you need</span></span> <span class="ln"><span><em>to talk to someone.</em></span></span></h2>
+      <p class="consult-sub">Find a psychiatrist or psychologist, see their earliest available time and book a slot, all from one screen.</p>
+      <ol class="legend">
+        <li data-l="0"><b>1</b><span>Search for a doctor by name</span></li>
+        <li data-l="1"><b>2</b><span>Psychiatrists or psychology</span></li>
+        <li data-l="2"><b>3</b><span>Specialty and years of experience</span></li>
+        <li data-l="3"><b>4</b><span>Earliest availability, at a glance</span></li>
+        <li data-l="4"><b>5</b><span>View the profile, or book a slot</span></li>
+        <li data-l="5"><b>6</b><span>Not sure who to see? The care team can help you decide.</span></li>
+      </ol>
+    </div>
+    <div class="xp" aria-hidden="true">
+      <div class="xp-persp">
+        <div class="xp-rig">
+          <div class="dev dev-xp" data-dev>
+            <div class="dev-front"><div class="dev-screen">
+              <img class="scr on xp-base" src="/media/screens/slot.webp" alt="" width="640" height="1436" loading="lazy" decoding="async">
+              <video class="scr xp-video" muted loop playsinline preload="none" poster="/media/rec/booking.webp"><source src="/media/rec/booking.mp4" type="video/mp4"><source src="/media/rec/booking.webm" type="video/webm"></video>
+            </div>
+            <div class="xp-layers">
+                <i class="xl" data-n="1" style="--y0:270;--y1:380;--x0:18;--x1:622"></i>
+                <i class="xl" data-n="2" style="--y0:408;--y1:488;--x0:20;--x1:620"></i>
+                <i class="xl" data-n="3" style="--y0:552;--y1:760;--x0:20;--x1:620"></i>
+                <i class="xl" data-n="4" style="--y0:834;--y1:978;--x0:36;--x1:604"></i>
+                <i class="xl" data-n="5" style="--y0:994;--y1:1066;--x0:44;--x1:596"></i>
+                <i class="xl" data-n="6" style="--y0:1120;--y1:1246;--x0:20;--x1:620"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="xp-cap"><span>Then, book a slot.</span></p>
+  </div>
+  <figure class="consult-static"><img src="/media/screens/slot.webp" alt="The Find a doctor screen with earliest availability and a Book a Slot button" width="640" height="1436" loading="lazy" decoding="async"></figure>
+</section>
+
+<!-- ACT V: caregivers. Threads of light from the real permissions screen -->
+<section class="care" id="care" data-theme="light" aria-labelledby="care-t">
+  <div class="wrap care-grid" data-care>
+    <div class="care-copy">
+      <p class="eyebrow" data-r><b>08</b> Caregivers</p>
+      <h2 id="care-t" class="h2" data-split><span class="ln"><span>Someone you trust,</span></span> <span class="ln"><span><em>on your terms.</em></span></span></h2>
+      <p data-r>Invite a parent, partner, child, sibling, friend or guardian. You choose exactly what they can see, and you can stop access anytime.</p>
+    </div>
+    <div class="care-dev" data-r>
+      <div class="dev dev-flat" data-dev>
+        <div class="dev-front"><div class="dev-screen">
+          <img class="scr on" src="/media/screens/perm.webp" alt="The Add a Caregiver screen. Appointments and Visits and Health Records are switched on, the other four are off." width="640" height="1436" loading="lazy" decoding="async">
+        </div></div>
+      </div>
+    </div>
+    <svg class="threads" aria-hidden="true"></svg>
+    <ul class="perms" aria-label="What a caregiver can see, in this example">
+      <li class="on" data-row="709"><span>Appointments &amp; Visits</span><b>Shared</b></li>
+      <li data-row="785"><span>Prescription &amp; Med. Adherence</span><b>Stays with you</b></li>
+      <li data-row="861"><span>Mood Trends</span><b>Stays with you</b></li>
+      <li data-row="937"><span>Sleep &amp; Weight Trends</span><b>Stays with you</b></li>
+      <li data-row="1013"><span>Behaviour Activation</span><b>Stays with you</b></li>
+      <li class="on" data-row="1089"><span>Health Records</span><b>Shared</b></li>
+    </ul>
+    <div class="trust" aria-hidden="true"><span class="trust-ring"></span><span class="trust-core">Someone<br>you trust</span></div>
+  </div>
+
+  <div class="wrap sos">
+    <div class="sos-copy">
+      <p class="eyebrow" data-r>SOS</p>
+      <h3 class="h3" data-r>Help, one tap closer.</h3>
+      <p data-r>Set up a caregiver first. Then SOS alerts go to Tulasi and the contacts you choose, with one tap.</p>
+      <p class="crisis" data-r><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>If you’re in immediate danger, please contact your local emergency services.</p>
+    </div>
+    <div class="sos-dev" data-r>
+      <div class="dev dev-flat dev-sm" data-dev data-tilt>
+        <div class="dev-front"><div class="dev-screen"><img class="scr on" src="/media/screens/sos.webp" alt="Set up a caregiver first: SOS alerts go to your caregiver" width="560" height="1257" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT VI: privacy -->
+<section class="privacy" id="privacy" data-theme="light" aria-labelledby="pv-t">
+  <div class="wrap pv-grid">
+    <div class="pv-dev" data-r>
+      <div class="dev dev-flat" data-dev data-tilt>
+        <div class="dev-front"><div class="dev-screen"><img class="scr on" src="/media/screens/security.webp" alt="The Security screen with SOS safety, app lock, active sessions and consent forms" width="640" height="1436" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
+    <div class="pv-copy">
+      <p class="eyebrow" data-r><b>09</b> Privacy</p>
+      <h2 id="pv-t" class="sr">Privacy and security</h2>
+      <blockquote class="pv-q" data-split><p><span class="ln"><span>“Your records stay private</span></span> <span class="ln"><span>unless you share them with</span></span> <span class="ln"><span><em>your caregiver or your care team.”</em></span></span></p><cite>From the app’s Security screen</cite></blockquote>
+      <ul class="pv-list">
+        <li data-r><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span><b>App lock</b>Face ID or PIN</span></li>
+        <li data-r><svg class="ico" aria-hidden="true"><use href="#i-device"/></svg><span><b>Active sessions</b>See which devices are signed in</span></li>
+        <li data-r><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Consent forms</b>Review the forms you’ve signed</span></li>
+        <li data-r><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span><b>SOS safety</b>Set up who gets alerted</span></li>
+      </ul>
+      <a class="link" href="https://www.tulasihealthcare.com/privacy-policy/" data-r>Read the privacy policy<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ACT VII: finale. Every screen comes home to one phone -->
+<section class="finale" id="download" data-theme="dark" aria-labelledby="fin-t">
+  <div class="fin-stage" data-finale>
+    <div class="bg-night" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="fin-ring" aria-hidden="true">
+      <div class="fin-persp"><div class="fin-spin">
+        <div class="card" style="--i:0"><img src="/media/screens/write.webp" alt="" width="640" height="1436" loading="lazy" decoding="async"></div>
+        <div class="card" style="--i:1"><img src="/media/screens/sleep.webp" alt="" width="480" height="1077" loading="lazy" decoding="async"></div>
+        <div class="card" style="--i:2"><img src="/media/screens/breath.webp" alt="" width="640" height="1436" loading="lazy" decoding="async"></div>
+        <div class="card" style="--i:3"><img src="/media/screens/home.webp" alt="" width="640" height="1436" loading="lazy" decoding="async"></div>
+        <div class="card" style="--i:4"><img src="/media/screens/slot.webp" alt="" width="640" height="1436" loading="lazy" decoding="async"></div>
+        <div class="card" style="--i:5"><img src="/media/screens/perm.webp" alt="" width="640" height="1436" loading="lazy" decoding="async"></div>
+        <div class="card" style="--i:6"><img src="/media/screens/security.webp" alt="" width="640" height="1436" loading="lazy" decoding="async"></div>
+      </div></div>
+    </div>
+    <div class="fin-halo" aria-hidden="true"><div class="fin-halo-in">
+  <svg class="hands" viewBox="0 0 1000 620">
+      <g class="hand hand-l"><path class="hand-fill" d="M500 612C318 612 166 520 116 330C96 252 104 168 146 104C146 214 184 344 286 432C352 489 424 520 500 528Z" fill="url(#g-hand-fill)"/><path class="hand-line" d="M500 612C318 612 166 520 116 330C96 252 104 168 146 104" stroke="url(#g-hand)" fill="none" pathLength="1"/></g>
+      <g class="hand hand-r"><path class="hand-fill" d="M500 612C682 612 834 520 884 330C904 252 896 168 854 104C854 214 816 344 714 432C648 489 576 520 500 528Z" fill="url(#g-hand-fill)"/><path class="hand-line" d="M500 612C682 612 834 520 884 330C904 252 896 168 854 104" stroke="url(#g-hand)" fill="none" pathLength="1"/></g>
+    </svg>
+      <div class="glow"></div>
+    </div></div>
+    <div class="fin-copy">
+      <p class="eyebrow fin-k">All of it, in one place</p>
+      <h2 id="fin-t" class="display"><span class="ln"><span>Your mind,</span></span> <span class="ln"><span><em>in good hands.</em></span></span></h2>
+      <p class="lede">Download the Tulasi Healthcare app and take the first small step today.</p>
+      <div class="stores">
+        <a class="store" href="#download" data-store="app-store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.3 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.6-4.2ZM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.3Z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+        <a class="store" href="#download" data-store="google-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2Z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.2Z"/><path fill="#ea4335" d="M16.7 15.3 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1l11.7-6.3Z"/><path fill="#4285f4" d="M16.7 8.7 5 2.4c-.5-.3-1-.3-1.4-.1L13.4 12l3.3-3.3Z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+      </div>
+      <p class="fin-help">Need help getting started? <a class="link" href="https://www.tulasihealthcare.com/contact-us/">Contact Tulasi</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" data-theme="dark" aria-labelledby="faq-t">
+  <div class="wrap faq-grid">
+    <h2 id="faq-t" class="h2" data-split><span class="ln"><span>Questions</span></span> <span class="ln"><span><em>you might have.</em></span></span></h2>
+    <div class="faq-list">
+      <details data-r><summary>Who can use the Tulasi Healthcare app?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>The app supports people seeking care, existing patients and authorized caregivers. Minors can use it with supervision from a caregiver or nominated representative.</p></div></details>
+      <details data-r><summary>What can my caregiver see?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Only what you allow. You choose from appointments and visits, prescriptions and medicine adherence, mood trends, sleep and weight trends, behaviour activation and health records, and you can stop access anytime.</p></div></details>
+      <details data-r><summary>Is an assessment a diagnosis?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>No. In the app’s words, an assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</p></div></details>
+      <details data-r><summary>How does SOS work?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>You set up a caregiver first, then SOS can alert Tulasi and your chosen contacts with one tap. If you’re in immediate danger, contact your local emergency services.</p></div></details>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <a class="brand" href="#top"><span class="brand-tile"><img src="/media/brand/logo.webp" width="40" height="40" alt="" loading="lazy"></span><span class="brand-name">Tulasi <em>Healthcare</em></span></a>
+        <nav class="foot-cols" aria-label="Footer">
+          <div><h3>The app</h3><a href="#begin">Everyday care</a><a href="#learn">Learn and assess</a><a href="#consult">Consultations</a><a href="#care">Caregivers</a></div>
+          <div><h3>Trust</h3><a href="#privacy">Privacy and security</a><a href="https://www.tulasihealthcare.com/privacy-policy/">Privacy policy</a><a href="https://www.tulasihealthcare.com/terms-of-use/">Terms of use</a></div>
+          <div><h3>Tulasi Healthcare</h3><a href="https://www.tulasihealthcare.com/">tulasihealthcare.com</a><a href="https://www.tulasihealthcare.com/contact-us/">Contact</a><a href="#faq">FAQs</a></div>
+        </nav>
+      </div>
+      <p class="foot-crisis"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>If you’re in immediate danger, please contact your local emergency services.</p>
+      <div class="foot-meta"><small>© 2026 Tulasi Healthcare</small><small>App screens show test accounts and sample data.</small></div>
+    </div>
+  </footer>
+</section>
+</main>
+<noscript><style>.ch-media,.consult-static{display:block!important}</style></noscript>
+</body>
+</html>

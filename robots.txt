@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tulasi-app-launch-v2.vercel.app/sitemap.xml
