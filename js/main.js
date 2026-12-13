@@ -213,6 +213,9 @@
   const halo = $('.halo-in');
   const hands = $('.halo .hands');
   const glow = $('.halo .glow');
+  // js/hands.js reads el.__h.rise each frame: 0 is open and low, 1 is cupped round the phone
+  const rise = el => el.__h || (el.__h = { rise: 0 });
+  $$('[data-hands]').forEach(rise);
   const dial = $('.dial');
   const needle = $('.dial-needle');
   const clock = $('.clock');
@@ -324,8 +327,7 @@
     const tl = gsap.timeline({ defaults: { ease: EXPO } });
     tl.from(rigFade, { opacity: 0, y: vh(12), duration: 2.2 }, .15)
       .from(heroDev, { rotationY: -38, rotationX: 18, z: -260, duration: 2.6 }, .15)
-      .add(dash($$('.hand-line', hands), 1, 0, { duration: 2.4, ease: 'power3.inOut' }), .35)
-      .fromTo($$('.hand-fill', hands), { opacity: 0 }, { opacity: 1, duration: 2, ease: 'power2.out' }, 1)
+      .fromTo(rise(hands), { rise: 0 }, { rise: 1, duration: 3, ease: 'power3.out' }, .3)
       .fromTo(glow, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: 2.6 }, .5)
       .from($('.eyebrow', heroCopy), { opacity: 0, y: 16, duration: 1.2 }, .25)
       .to($$('h1 .ln > span', heroCopy), { yPercent: 0, duration: 1.5, stagger: .12 }, .35)
@@ -621,7 +623,7 @@
     ftl.fromTo(st, { spin: desk ? 24 : 30 }, { spin: desk ? -14 : -18, duration: 1.8, ease: 'power1.inOut' }, 0)
       .to(st, { conv: 1, duration: 1.3, ease: 'power3.inOut' }, 1.5)
       .to(st, { fx: END.fx, fy: END.fy, fs: END.fs, duration: 1, ease: 'power3.inOut' }, 2.6)
-      .add(dash($$('.hand-line', fHands), 1, 0, { duration: 1, ease: 'power2.inOut' }), 2.9)
+      .fromTo(rise(fHands), { rise: 0 }, { rise: 1, duration: 1.2, ease: 'power2.out' }, 2.75)
       .to(fHands, { opacity: 1, duration: .5 }, 2.9)
       .to(fGlow, { opacity: 1, duration: .8 }, 3)
       .to($$('.ln > span', fCopy), { yPercent: 0, duration: .6, stagger: .1, ease: 'power3.out' }, 3.1)
