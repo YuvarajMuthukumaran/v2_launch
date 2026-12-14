@@ -148,6 +148,36 @@
     $$('video[data-play]').forEach(v => vio.observe(v));
   }
 
+  // The 3D hands: fetched only after the page has loaded and the main thread is free, and only on devices with a
+  // graphics chip. Software GL (no GPU) keeps the flat SVG hands, which it can draw without stalling the page.
+  const handsEls = $$('[data-hands]');
+  const flatHands = () => handsEls.forEach(el => { el.classList.add('no-gl'); el.dispatchEvent(new Event('hands:ready')); });
+  const hardwareGL = () => {
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2') || c.getContext('webgl');
+      if (!gl) return false;
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+    } catch (e) { return false; }
+  };
+  const loadHands = () => {
+    const meta = document.querySelector('meta[name="tulasi-hands"]');
+    if (!handsEls.length || !meta) return;
+    if (!hardwareGL()) return flatHands();
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = meta.getAttribute('data-src');
+    s.onerror = flatHands;
+    document.head.appendChild(s);
+  };
+  const whenIdle = cb => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1200 }) : setTimeout(cb, 200));
+  if (document.readyState === 'complete') whenIdle(loadHands);
+  else window.addEventListener('load', () => whenIdle(loadHands), { once: true });
+
   // The hands rise once, when first seen. Without motion they rest fully cupped (hands.js default).
   if (motion) {
     const ease = t => 1 - Math.pow(1 - t, 3);
@@ -161,12 +191,19 @@
       };
       requestAnimationFrame(step);
     };
-    $$('[data-hands]').forEach(el => {
+    // hands.js loads after the page, so each rise waits for its scene to be ready as well as seen
+    const ready = el => new Promise(done => {
+      if (el.classList.contains('gl-on') || el.classList.contains('no-gl')) return done();
+      el.addEventListener('hands:ready', done, { once: true });
+      setTimeout(done, 8000);
+    });
+    handsEls.forEach(el => {
       el.__h = { rise: 0 };
+      const hero = !!el.closest('.hero');
       const io = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        rise(el, el.closest('.hero') ? 300 : 150, el.closest('.hero') ? 2600 : 1800);
+        ready(el).then(() => rise(el, hero ? 120 : 150, hero ? 2600 : 1800));
       }, { threshold: .2 });
       io.observe(el);
     });

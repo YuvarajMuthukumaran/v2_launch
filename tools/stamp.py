@@ -13,7 +13,7 @@ import re
 
 root = pathlib.Path(__file__).resolve().parent.parent
 pages = [root / 'index.html', root / '404.html']
-link = re.compile(r'(?P<pre>(?:href|src)=")(?P<path>/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(?P<post>")')
+link = re.compile(r'(?P<pre>(?:href|src|data-src)=")(?P<path>/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(?P<post>")')
 
 
 def stamp(m):

@@ -1,8 +1,12 @@
 /* Tulasi Healthcare: the logo's cupped hands, built in 3D with three.js.
-   Each [data-hands] element gets one canvas. main.js drives el.__h.rise from 0 to 1; with reduced motion the hands rest cupped and still. */
+   Each [data-hands] element gets one canvas. main.js drives el.__h.rise from 0 to 1; with reduced motion the hands rest cupped and still.
+   Loading is kept off the critical path: main.js fetches this file only after the page has loaded and only on devices with a
+   graphics chip (others keep the flat SVG hands), shaders compile in the background where the browser allows it, and the
+   footer scene is only built when it comes near the screen.
+   Each element fires 'hands:ready' once its first frame can show (or once it has settled on the SVG). */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Shape, Vector2, ExtrudeGeometry,
-  MeshPhysicalMaterial, MeshBasicMaterial, HemisphereLight, DirectionalLight, PointLight,
+  MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, HemisphereLight, DirectionalLight, PointLight,
   PMREMGenerator, PlaneGeometry, SphereGeometry, BackSide, Color, SRGBColorSpace,
   ACESFilmicToneMapping,
 } from 'three';
@@ -44,7 +48,10 @@ function envFor(renderer) {
   return tex;
 }
 
-function mount(el) {
+const ready = el => el.dispatchEvent(new Event('hands:ready'));
+const flat = el => { el.classList.add('no-gl'); ready(el); };
+
+async function mount(el) {
   let UNIT = 2.3, HI = .6;
   const canvas = document.createElement('canvas');
   canvas.className = 'hands-gl';
@@ -52,20 +59,14 @@ function mount(el) {
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: !lowEnd, powerPreference: 'high-performance' });
-  } catch (e) { el.classList.add('no-gl'); return; }
+  } catch (e) { flat(el); return; }
   el.appendChild(canvas);
   el.classList.add('has-gl');
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   renderer.setClearColor(0x000000, 0);
-  // Software GL (no GPU) can't afford a live scene: draw only when something changes, with no breath
   let still = reduce, dprCap = lowEnd ? 1.25 : fine ? 1.75 : 2;
-  try {
-    const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
-    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) { still = true; dprCap = 1; }
-  } catch (e) { /* keep defaults */ }
 
   const scene = new Scene();
   scene.environment = envFor(renderer);
@@ -73,13 +74,12 @@ function mount(el) {
   const cam = new PerspectiveCamera(30, CW / CH, .1, 20);
   cam.position.set(0, 0, (CH / UNIT) / (2 * Math.tan(15 * Math.PI / 180)));
 
-  const mat = new MeshPhysicalMaterial({
-    color: 0x3a37c4, roughness: .38, metalness: .05,
-    clearcoat: .9, clearcoatRoughness: .22,
-    sheen: 1, sheenColor: new Color(0xc9bdfb), sheenRoughness: .45,
-    emissive: new Color(0x160c58), emissiveIntensity: .5,
-    transparent: true, opacity: 0,
-  });
+  // Low-end phones get the standard material: the same colour and light, without the clearcoat and sheen layers,
+  // which roughly halves the shader's work per pixel and its compile time
+  const base = { color: 0x3a37c4, roughness: .38, metalness: .05, emissive: new Color(0x160c58), emissiveIntensity: .5, transparent: true, opacity: 0 };
+  const mat = lowEnd
+    ? new MeshStandardMaterial({ ...base, roughness: .32, emissiveIntensity: .6 })
+    : new MeshPhysicalMaterial({ ...base, clearcoat: .9, clearcoatRoughness: .22, sheen: 1, sheenColor: new Color(0xc9bdfb), sheenRoughness: .45 });
   const geo = mirror => {
     const g = new ExtrudeGeometry(handShape(mirror, lite ? 2 : 1), {
       depth: .022, bevelEnabled: true, bevelThickness: .016, bevelSize: .0075, bevelSegments: lite ? 3 : 7, curveSegments: 4,
@@ -174,11 +174,29 @@ function mount(el) {
     prev = now;
     draw((now - t0) / 1000, Math.min(Math.max(st.rise, 0), 1));
   };
+  // Compile the shaders before the first frame; with KHR_parallel_shader_compile this happens off the main thread
+  try {
+    if (renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, cam);
+    else renderer.compile(scene, cam);
+  } catch (e) { /* the first render compiles instead */ }
   const loop = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
   new ResizeObserver(() => { size(); loop(); }).observe(el);
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; loop(); }, { rootMargin: '10% 0px' }).observe(el);
   document.addEventListener('visibilitychange', loop);
+  draw((performance.now() - t0) / 1000, Math.min(Math.max(st.rise, 0), 1));
+  requestAnimationFrame(() => { el.classList.add('gl-on'); ready(el); });
   loop();
 }
 
-document.querySelectorAll('[data-hands]').forEach(mount);
+const idle = cb => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 250));
+// main.js adds this module only after the page has loaded, and only where there is a graphics chip.
+// The hero scene starts now; any other scene once it is within a screen and a half of view.
+Array.from(document.querySelectorAll('[data-hands]')).forEach((el, i) => {
+  if (i === 0) { mount(el); return; }
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    idle(() => mount(el));
+  }, { rootMargin: '150% 0px' });
+  io.observe(el);
+});
